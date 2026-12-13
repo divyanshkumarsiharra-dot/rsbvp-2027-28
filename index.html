@@ -71,11 +71,11 @@ footer{padding:22px 0 56px;color:var(--mute);font-size:.9rem;max-width:62ch}
 <h1>Which crops should a small farm grow when water is short?</h1>
 <p>A mathematical modelling and computational thinking project for RSBVP 2027-28.</p>
 <p id="team" hidden></p>
-<details class="edit"><summary>Add your school and team details</summary>
+<details class="edit" style="display:none"><summary>Add your school and team details</summary>
 <div class="who">
-<label>School<input id="f1" autocomplete="off"></label>
-<label>Class<input id="f2" autocomplete="off"></label>
-<label>Team members<input id="f3" autocomplete="off"></label>
+<label>School<input id="f1" autocomplete="off" value="Kendriya Vidyalaya Bolpur"></label>
+<label>Class<input id="f2" autocomplete="off" value="X"></label>
+<label>Team members<input id="f3" autocomplete="off" value="Divyansh Kumar Sihra"></label>
 <label>Guide teacher<input id="f4" autocomplete="off"></label>
 </div></details>
 <nav><a href="#problem">Problem</a><a href="#method">Method</a><a href="#model">Live model</a><a href="#thinking">Computational thinking</a><a href="#findings">Findings</a><a href="#limits">Limits and sources</a></nav>
@@ -190,12 +190,12 @@ function run(){
 }
 ['s1','s2','s3','s4'].forEach(i=>$(i).addEventListener('input',run));
 function team(){const v=['f1','f2','f3','f4'].map(i=>$(i).value.trim()),t=$('team');
- const s=[v[0],v[1]&&'Class '+v[1],v[2]&&'Team: '+v[2],v[3]&&'Guide: '+v[3]].filter(Boolean).join(' | ');t.textContent=s;t.hidden=!s}
+ const s=[v[0],v[1]&&'Class '+v[1],v[2]&&'Student: '+v[2],v[3]&&'Guide: '+v[3]].filter(Boolean).join(' | ');t.textContent=s;t.hidden=!s}
 ['f1','f2','f3','f4'].forEach(i=>$(i).addEventListener('input',team));
 addEventListener('resize',run);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',run);
 new MutationObserver(run).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-run();
+team();run();
 </script>
 </body>
 </html>
