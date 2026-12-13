@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Which Crops When Water Is Short? | RSBVP 2027-28</title>
+<meta name="claude:search" content="A complete school science exhibition project website on mathematical modelling and computational thinking. An interactive farm planner uses linear programming: sliders for land, water and crop profit show the feasible region and the best mix of paddy and pulses. Includes method, findings, limits and sources, with fields to add a school and team. Also called a maths project, crop planning calculator or optimisation demo.">
+<style>
+:root{--bg:#f7f8f4;--panel:#fff;--ink:#14213d;--mute:#536079;--line:#d5dacc;--paddy:#3a7d2c;--pulse:#a86f00;--water:#1f6fb5;--land:#7a6a54;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11181f;--panel:#18222c;--ink:#e8eef5;--mute:#9fb0c2;--line:#2b3a47;--paddy:#7fd16b;--pulse:#f0b840;--water:#6db3f2;--land:#c0ae93;--on:#0d141a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11181f;--panel:#18222c;--ink:#e8eef5;--mute:#9fb0c2;--line:#2b3a47;--paddy:#7fd16b;--pulse:#f0b840;--water:#6db3f2;--land:#c0ae93;--on:#0d141a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+h1,h2,dl.out dd{font-family:Optima,Candara,"Segoe UI",system-ui,sans-serif;font-weight:700}
+h1,h2{line-height:1.15;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.3rem);max-width:17ch;letter-spacing:-.015em}
+h2{font-size:clamp(1.4rem,3.6vw,1.9rem);margin-bottom:10px}
+header{padding:52px 0 26px;border-bottom:4px solid var(--paddy)}
+header p{max-width:60ch;color:var(--mute);margin:14px 0 0}
+#team{color:var(--ink);font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px}
+a{color:var(--water);text-underline-offset:3px}
+a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--water);outline-offset:3px}
+section{padding:28px 0}
+section>p,section>ul,section>ol{max-width:62ch}
+ul,ol{padding-left:22px}li{margin:4px 0}
+ol li::marker{color:var(--paddy);font-weight:700}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;margin-top:18px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 24px}
+.ctl label,.who label{display:block;font-size:.92rem;color:var(--mute)}
+.ctl label b{color:var(--ink);float:right}
+input[type=range]{width:100%;accent-color:var(--paddy);margin:6px 0 0}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px;margin-top:12px}
+.who input{font:inherit;width:100%;margin-top:3px;padding:6px 8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+canvas{width:100%;display:block;margin-top:16px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem;color:var(--mute);margin-top:8px}
+.key i{display:inline-block;width:14px;height:4px;margin-right:6px;vertical-align:middle;border-radius:2px}
+dl.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 20px;margin:18px 0 0}
+dl.out div{border-top:2px solid var(--line);padding-top:6px}
+dl.out dt{font-size:.85rem;color:var(--mute)}
+dl.out dd{margin:0;font-size:1.35rem;line-height:1.25}
+.say{margin:16px 0 0;padding:10px 14px;border-left:3px solid var(--paddy);background:color-mix(in srgb,var(--paddy) 10%,transparent)}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 14px;overflow-x:auto;font:.92rem/1.6 ui-monospace,Menlo,Consolas,monospace;margin:14px 0 0}
+details{margin-top:14px;color:var(--mute);font-size:.95rem}
+summary{cursor:pointer;color:var(--ink);font-weight:600}
+dl.ct{margin:14px 0 0}
+dl.ct dt{font-weight:700;margin-top:12px}
+dl.ct dd{margin:2px 0 0;padding-left:16px;border-left:3px solid var(--line);color:var(--mute);max-width:62ch}
+footer{padding:22px 0 56px;color:var(--mute);font-size:.9rem;max-width:62ch}
+@media print{.who,nav,details.edit{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Which crops should a small farm grow when water is short?</h1>
+<p>A mathematical modelling and computational thinking project for RSBVP 2027-28.</p>
+<p id="team" hidden></p>
+<details class="edit"><summary>Add your school and team details</summary>
+<div class="who">
+<label>School<input id="f1" autocomplete="off"></label>
+<label>Class<input id="f2" autocomplete="off"></label>
+<label>Team members<input id="f3" autocomplete="off"></label>
+<label>Guide teacher<input id="f4" autocomplete="off"></label>
+</div></details>
+<nav><a href="#problem">Problem</a><a href="#method">Method</a><a href="#model">Live model</a><a href="#thinking">Computational thinking</a><a href="#findings">Findings</a><a href="#limits">Limits and sources</a></nav>
+</header>
+
+<section id="problem">
+<h2>The problem</h2>
+<p>A farmer has a few acres and a limited supply of irrigation water. Paddy earns more per acre than pulses, but it needs about three times as much water. Planting all paddy may run out of water, and planting all pulses may waste good land. What is the best mix?</p>
+<ul><li>Turn the farmer’s choices and limits into a mathematical model.</li><li>Write a program that finds the best plan for any land, water and price.</li><li>Find out which limit, land or water, really holds profit back.</li></ul>
+</section>
+
+<section id="method">
+<h2>Method: the modelling cycle</h2>
+<ol>
+<li><b>Analyse.</b> The farmer has L acres and W units of water. Paddy uses 3 units per acre and pulses use 1.</li>
+<li><b>Formulate.</b> Let x be acres of paddy and y be acres of pulses. Both limits become inequalities, and profit becomes a formula to maximise.</li>
+<li><b>Solve.</b> The best plan always sits at a corner of the feasible region, so the program tests each corner.</li>
+<li><b>Interpret.</b> The winning corner is the plan. The change in profit from one extra unit of a resource shows what is limiting.</li>
+<li><b>Evaluate.</b> Compare with real farmers’ choices and list what the model leaves out.</li>
+</ol>
+</section>
+
+<section id="model">
+<h2>Live model: the farm planner</h2>
+<pre>maximise  profit = p·x + q·y
+subject to  x + y ≤ land         (acres)
+            3x + y ≤ water       (units of 1,000 m³)
+            x ≥ 0,  y ≥ 0</pre>
+<div class="panel">
+<div class="ctl">
+<label>Land (acres) <b id="v1"></b><input id="s1" type="range" min="2" max="10" step="1" value="6"></label>
+<label>Water (units) <b id="v2"></b><input id="s2" type="range" min="4" max="24" step="1" value="12"></label>
+<label>Paddy profit per acre (₹ thousand) <b id="v3"></b><input id="s3" type="range" min="10" max="80" step="1" value="30"></label>
+<label>Pulses profit per acre (₹ thousand) <b id="v4"></b><input id="s4" type="range" min="10" max="40" step="1" value="20"></label>
+</div>
+<canvas id="c" role="img" aria-label="Graph of acres of paddy against acres of pulses showing the land limit, the water limit, the feasible region and the best plan"></canvas>
+<div class="key"><span><i style="background:var(--land)"></i>Land limit</span><span><i style="background:var(--water)"></i>Water limit</span><span><i style="background:var(--paddy);opacity:.5"></i>Possible plans</span><span><i style="background:var(--ink)"></i>Best plan and its equal-profit line</span></div>
+<dl class="out" aria-live="polite">
+<div><dt>Best plan</dt><dd id="o1"></dd></div>
+<div><dt>Profit</dt><dd id="o2"></dd></div>
+<div><dt>Water used</dt><dd id="o3"></dd></div>
+<div><dt>Land planted</dt><dd id="o4"></dd></div>
+</dl>
+<p class="say" id="say"></p>
+</div>
+</section>
+
+<section id="thinking">
+<h2>Computational thinking in this project</h2>
+<dl class="ct">
+<dt>Decomposition</dt><dd>The task splits into setting the limits, listing the corners, checking which corners are possible, and picking the most profitable.</dd>
+<dt>Pattern recognition</dt><dd>Every plan the program picks sits on a corner, and the best plan changes only at certain water amounts.</dd>
+<dt>Abstraction</dt><dd>A whole farm becomes two numbers, acres of each crop. Soil, weather and labour are set aside.</dd>
+<dt>Algorithm</dt><dd>Intersect every pair of boundary lines, keep the points inside all limits, and choose the highest profit. The same steps work for any slider setting.</dd>
+</dl>
+</section>
+
+<section id="findings">
+<h2>What we found</h2>
+<p>With 6 acres, paddy at ₹30 thousand per acre and pulses at ₹20 thousand:</p>
+<ul>
+<li>With less than 6 units of water, the best plan is pulses only.</li>
+<li>Between 6 and 18 units, the best plan is a mix, and each extra unit of water adds ₹5 thousand.</li>
+<li>With 18 units or more, the best plan is paddy only.</li>
+<li>With 12 units of water, if paddy profit rises above ₹60 thousand per acre, the best plan switches to 4 acres of paddy and leaves 2 acres empty. Water, not land, is the limit.</li>
+</ul>
+<p>Move the sliders to check each one.</p>
+</section>
+
+<section id="limits">
+<h2>Limits and sources</h2>
+<ul>
+<li>The model has two crops and fixed profits. Real prices change, and labour, soil, pests and crop rotation matter too.</li>
+<li>The water and profit numbers are illustrative. A real study would use figures from a local agriculture office or farmers.</li>
+<li>Process of Mathematical Modelling, Mathematics Education Section, Education Bureau, Hong Kong.</li>
+<li>NCERT Mathematics, Class 12: the chapter on linear programming.</li>
+</ul>
+</section>
+<footer><p>Built for RSBVP 2027-28.</p></footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const C=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function solve(L,W,p,q){const ln=[[1,1,L],[3,1,W],[1,0,0],[0,1,0]],pts=[];
+ for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){const[a1,b1,c1]=ln[i],[a2,b2,c2]=ln[j],d=a1*b2-a2*b1;if(Math.abs(d)<1e-9)continue;
+  const x=(c1*b2-c2*b1)/d,y=(a1*c2-a2*c1)/d;if(x>=-1e-9&&y>=-1e-9&&x+y<=L+1e-9&&3*x+y<=W+1e-9)pts.push([Math.max(0,x),Math.max(0,y)])}
+ let best=pts[0];pts.forEach(t=>{if(p*t[0]+q*t[1]>p*best[0]+q*best[1])best=t});return{pts,best,profit:p*best[0]+q*best[1]}}
+function run(){
+ const L=+$('s1').value,W=+$('s2').value,p=+$('s3').value,q=+$('s4').value;
+ $('v1').textContent=L;$('v2').textContent=W;$('v3').textContent='₹'+p+'k';$('v4').textContent='₹'+q+'k';
+ const r=solve(L,W,p,q),[bx,by]=r.best,vw=solve(L,W+1,p,q).profit-r.profit,vl=solve(L+1,W,p,q).profit-r.profit;
+ const c=$('c'),d=window.devicePixelRatio||1,w=c.clientWidth,h=300;c.width=w*d;c.height=h*d;c.style.height=h+'px';
+ const x=c.getContext('2d');x.scale(d,d);x.font='12px system-ui,sans-serif';
+ const L0=46,T=10,pw=w-L0-14,ph=h-T-38,sx=v=>L0+pw*v/10,sy=v=>T+ph*(1-v/10);
+ x.strokeStyle=C('--line');x.lineWidth=1;x.fillStyle=C('--mute');
+ for(let i=0;i<=10;i+=2){x.beginPath();x.moveTo(sx(i),T);x.lineTo(sx(i),T+ph);x.moveTo(L0,sy(i));x.lineTo(L0+pw,sy(i));x.stroke();
+  x.textAlign='center';x.fillText(i,sx(i),T+ph+15);x.textAlign='right';x.fillText(i,L0-6,sy(i)+4)}
+ x.textAlign='center';x.fillText('Paddy (acres)',L0+pw/2,h-6);x.save();x.translate(12,T+ph/2);x.rotate(-Math.PI/2);x.fillText('Pulses (acres)',0,0);x.restore();
+ x.save();x.beginPath();x.rect(L0,T,pw,ph);x.clip();
+ const cx=r.pts.reduce((a,t)=>a+t[0],0)/r.pts.length,cy=r.pts.reduce((a,t)=>a+t[1],0)/r.pts.length,poly=r.pts.slice().sort((a,b)=>Math.atan2(a[1]-cy,a[0]-cx)-Math.atan2(b[1]-cy,b[0]-cx));
+ x.beginPath();poly.forEach((t,i)=>i?x.lineTo(sx(t[0]),sy(t[1])):x.moveTo(sx(t[0]),sy(t[1])));x.closePath();x.globalAlpha=.22;x.fillStyle=C('--paddy');x.fill();x.globalAlpha=1;
+ const ln=(x1,y1,x2,y2,col,wd,dash)=>{x.beginPath();x.setLineDash(dash);x.strokeStyle=C(col);x.lineWidth=wd;x.moveTo(sx(x1),sy(y1));x.lineTo(sx(x2),sy(y2));x.stroke();x.setLineDash([])};
+ ln(0,L,L,0,'--land',2.5,[]);ln(0,W,W/3,0,'--water',2.5,[]);
+ ln(r.profit/p,0,0,r.profit/q,'--ink',1.5,[6,4]);x.restore();
+ x.beginPath();x.arc(sx(bx),sy(by),7,0,7);x.fillStyle=C('--ink');x.fill();x.strokeStyle=C('--panel');x.lineWidth=2;x.stroke();
+ const f=v=>(Math.round(v*10)/10).toString();
+ $('o1').textContent=f(bx)+' paddy, '+f(by)+' pulses';$('o2').textContent='₹'+Math.round(r.profit)+' thousand';
+ $('o3').textContent=f(3*bx+by)+' of '+W+' units';$('o4').textContent=f(bx+by)+' of '+L+' acres';
+ const lim=[];if(vw>1e-6)lim.push('water (each extra unit adds ₹'+f(vw)+'k)');if(vl>1e-6)lim.push('land (each extra acre adds ₹'+f(vl)+'k)');
+ $('say').textContent=(lim.length?'Profit is held back by '+lim.join(' and ')+'.':'Neither land nor water limits profit here.')+(bx>0&&by>0?' A mix of both crops is best because both limits are reached.':bx>0?' Only paddy is grown.':' Only pulses are grown.')+(bx+by<L-1e-6?' Some land is left empty, since water runs out first.':'');
+}
+['s1','s2','s3','s4'].forEach(i=>$(i).addEventListener('input',run));
+function team(){const v=['f1','f2','f3','f4'].map(i=>$(i).value.trim()),t=$('team');
+ const s=[v[0],v[1]&&'Class '+v[1],v[2]&&'Team: '+v[2],v[3]&&'Guide: '+v[3]].filter(Boolean).join(' | ');t.textContent=s;t.hidden=!s}
+['f1','f2','f3','f4'].forEach(i=>$(i).addEventListener('input',team));
+addEventListener('resize',run);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',run);
+new MutationObserver(run).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+run();
+</script>
+</body>
+</html>
